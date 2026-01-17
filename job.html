@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutement - Postes Disponibles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .job-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .job {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .job img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .job h3 {
+            margin: 15px 0;
+        }
+
+        .job p {
+            padding: 0 15px;
+            margin-bottom: 15px;
+        }
+
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 18px;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea, #36c95d);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+            opacity: 0.95;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .job {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <h1>Recrutement - Nos Postes Disponibles</h1>
+        <p>Découvrez les opportunités suivantes</p>
+    </header>
+    <div class="container">
+        <div class="job-list">
+            <div class="job">
+                <img src="dv.png" width="300" height="200" alt="Développeur web">
+                <h3>Développeur Web</h3>
+                <p>Travaillez sur des projets innovants en équipe. Compétences requises : HTML, CSS, JS.</p>
+                <button class="btn">Postuler</button>
+            </div>
+            <div class="job">
+                <img src="gr.png" alt="Designer Graphique">
+                <h3>Designer Graphique</h3>
+                <p>Créez des visuels pour nos campagnes marketing. Outils : Photoshop, Illustrator.</p>
+                <button class="btn">Postuler</button>
+            </div>
+            <div class="job">
+                <img src="ing.png" width="300" height="200" alt="Ingénieur informatique">
+                <h3>Ingénieur Logiciel</h3>
+                <p>Développez des applications robustes. Expérience en Python ou Java souhaitée.</p>
+                <button class="btn">Postuler</button>
+            </div>
+            <footer>
+                <p>&copy; 2025 Votre Entreprise. Tous droits réservés.</p>
+            </footer>
+            <script>
+                // Fonction pour créer et afficher la modale d'application
+                function ouvrirModale(jobTitle) {
+                    // Créer la modale si elle n'existe pas
+                    if (!document.getElementById('modale-application')) {
+                        const modale = document.createElement('div');
+                        modale.id = 'modale-application';
+                        modale.innerHTML = `
+            <div class="modale-contenu">
+                <span class="fermer-modale">&times;</span>
+                <h2>Postuler pour : ${jobTitle}</h2>
+                <form id="form-application">
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" required><br><br>
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" required><br><br>
+                    <label for="cv">Lien vers votre CV :</label>
+                    <input type="url" id="cv" placeholder="https://exemple.com/cv.pdf"><br><br>
+                    <button type="submit" class="btn">Envoyer Candidature</button>
+                </form>
+            </div>
+        `;
+                        document.body.appendChild(modale);
+
+                        // Styles minimaux pour la modale (ajoutés dynamiquement pour éviter de toucher votre CSS)
+                        const style = document.createElement('style');
+                        style.textContent = `
+            #modale-application {
+                display: none;
+                position: fixed;
+                z-index: 1;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.4);
+            }
+            .modale-contenu {
+                background-color: #fefefe;
+                margin: 15% auto;
+                padding: 20px;
+                border: 1px solid #888;
+                width: 80%;
+                max-width: 500px;
+                border-radius: 8px;
+            }
+            .fermer-modale {
+                color: #aaa;
+                float: right;
+                font-size: 28px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .fermer-modale:hover { color: black; }
+        `;
+                        document.head.appendChild(style);
+
+                        // Gestionnaire pour fermer la modale
+                        document.querySelector('.fermer-modale').addEventListener('click', () => {
+                            modale.style.display = 'none';
+                        });
+                        window.addEventListener('click', (event) => {
+                            if (event.target === modale) {
+                                modale.style.display = 'none';
+                            }
+                        });
+
+                        // Gestionnaire pour le formulaire
+                        document.getElementById('form-application').addEventListener('submit', (event) => {
+                            event.preventDefault();
+                            const nom = document.getElementById('nom').value;
+                            const email = document.getElementById('email').value;
+                            if (nom && email) {
+                                alert(`Merci ${nom} ! Votre candidature pour "${jobTitle}" a été envoyée à ${email}.`);
+                                modale.style.display = 'none';
+                                // Ici, vous pourriez envoyer les données à un serveur (avec fetch() ou AJAX)
+                            } else {
+                                alert('Veuillez remplir tous les champs obligatoires.');
+                            }
+                        });
+                    }
+
+                    // Afficher la modale
+                    document.getElementById('modale-application').style.display = 'block';
+                }
+
+                // Ajouter des événements aux boutons "Postuler" une fois le DOM chargé
+                document.addEventListener('DOMContentLoaded', () => {
+                    const boutonsPostuler = document.querySelectorAll('.btn');
+                    boutonsPostuler.forEach((bouton) => {
+                        if (bouton.textContent.trim() === 'Postuler') {
+                            bouton.addEventListener('click', (event) => {
+                                const jobTitle = event.target.closest('.job').querySelector('h3').textContent;
+                                ouvrirModale(jobTitle);
+                            });
+                        }
+                    });
+                });
+            </script>
+
+</body>
+
+</html>
